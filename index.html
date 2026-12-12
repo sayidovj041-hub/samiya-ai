@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171020"><title>Samiya AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#48294f,transparent 38%),#100d19;color:#fff;font:16px system-ui,sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:18px;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:13px;border-bottom:1px solid #382b43;padding:10px 0 17px}
+.avatar{width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f2ddff,#a66db5);color:#28162d;font-size:27px}
+h1{font-size:21px;margin:0}header p{margin:3px 0 0;color:#c5b6ce;font-size:13px}.status{margin-left:auto;color:#a8e4b7;font-size:12px}
+#chat{flex:1;display:flex;flex-direction:column;gap:12px;padding:20px 0}
+.msg{max-width:88%;padding:12px 15px;border-radius:17px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{align-self:flex-start;background:#211a2e;border:1px solid #3a2d45;border-bottom-left-radius:5px}
+.user{align-self:flex-end;background:#75456f;border-bottom-right-radius:5px}
+form{display:flex;gap:9px;padding:10px 0 6px;background:#100d19}
+input{flex:1;min-width:0;background:#211a2e;border:1px solid #3a2d45;border-radius:14px;padding:14px;color:white;font:inherit}
+button{border:0;border-radius:14px;background:#f08bc5;color:#281528;font-weight:700;padding:0 18px;font:inherit}
+button:disabled{opacity:.6}.hint{text-align:center;color:#aa9db4;font-size:11px;padding:6px}
+</style></head>
+<body><main>
+<header><div class="avatar">S</div><div><h1>Samiya</h1><p>O‘zbekcha shaxsiy AI suhbatdoshing</p></div><div class="status">● Onlayn</div></header>
+<section id="chat" aria-live="polite"><div class="msg bot">Salom! Men Samiyaman 💗 Nima haqida gaplashamiz?</div></section>
+<form id="form"><input id="entry" placeholder="Samiyaga xabar yoz..." autocomplete="off" required><button id="send">Yuborish</button></form>
+<div class="hint">Suhbat server orqali AI xizmatiga yuboriladi. API kaliti brauzerda saqlanmaydi.</div>
+</main>
+<script>
+const chat=document.querySelector('#chat'),form=document.querySelector('#form'),entry=document.querySelector('#entry'),send=document.querySelector('#send');
+const history=[];
+function add(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;chat.appendChild(el);el.scrollIntoView({behavior:'smooth',block:'end'});}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();const text=entry.value.trim();if(!text)return;
+ add(text,'user');history.push({role:'user',content:text});entry.value='';send.disabled=true;send.textContent='...';
+ try{
+  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||'Server xatosi');
+  const reply=data.reply||'Javob kelmadi.';add(reply,'bot');history.push({role:'assistant',content:reply});
+ }catch(err){add('Xatolik: '+err.message,'bot');}
+ finally{send.disabled=false;send.textContent='Yuborish';entry.focus();}
+});
+</script></body></html>
