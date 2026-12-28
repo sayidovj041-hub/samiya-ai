@@ -1,22 +1,35 @@
-SAMIYA AI — serverli boshlang‘ich loyiha
+SAMIYA AI — Gemini asosidagi serverli loyiha
 
-XAVFSIZLIK:
-- API kalitini chatga yubormang.
-- API kalitini HTML/JavaScript ichiga yozmang.
-- Hosting platformasida Environment Variables / Secrets bo‘limiga OPENAI_API_KEY nomi bilan kiriting.
-- .env faylini ommaga ulashmang.
+XAVFSIZLIK
 
-Ishga tushirish (Node.js 18+):
-1. npm install
-2. .env.example faylidan .env nusxa oling.
-3. .env ichidagi OPENAI_API_KEY qiymatini o‘zingizning kalitingizga almashtiring.
-4. npm start
-5. Brauzerda http://localhost:3000 ni oching.
+- API kalitini hech kimga yubormang.
+- API kalitini HTML yoki JavaScript ichiga yozmang.
+- Haqiqiy API kalitini GitHub'ga yuklamang.
+- ".env" faylini ommaga ulashmang.
 
-Deploy:
-Loyihani Node.js qo‘llaydigan hostingga joylang. Start command: npm start.
-Hosting sozlamalarida OPENAI_API_KEY va kerak bo‘lsa OPENAI_MODEL environment variable yarating.
-Kalit hech qachon frontendga chiqmaydi.
+ISHGA TUSHIRISH
 
-Eslatma:
-Bu starter real AI so‘rovlarini serverdan yuboradi. API ishlashi uchun OpenAI API billing/limit sozlangan bo‘lishi kerak.
+Node.js 18 yoki undan yangi versiya kerak.
+
+1. "npm install"
+2. ".env.example" faylidan ".env" nusxa oling.
+3. ".env" ichiga Gemini API kalitingizni kiriting.
+4. "npm start"
+5. Brauzerda "http://localhost:3000" ni oching.
+
+DEPLOY
+
+Loyihani Node.js qo‘llaydigan hostingga joylang.
+
+Start command: "npm start"
+
+Hostingdagi Environment Variables bo‘limiga quyidagilarni kiriting:
+
+- "GEMINI_API_KEY" — Gemini API kalitingiz.
+- "GEMINI_MODEL" — foydalaniladigan Gemini model nomi.
+
+API kaliti faqat serverda saqlanadi.
+
+ESLATMA
+
+Samiya AI Google Gemini API orqali javob beradi. API ishlashi uchun Google AI Studio'dan olingan kalit va API foydalanish imkoniyati kerak.
