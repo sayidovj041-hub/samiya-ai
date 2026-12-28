@@ -1,41 +1,158 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#171020"><title>Samiya AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
+<title>Samiya AI</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#48294f,transparent 38%),#100d19;color:#fff;font:16px system-ui,sans-serif;min-height:100vh}
-main{max-width:760px;margin:auto;padding:18px;min-height:100vh;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:13px;border-bottom:1px solid #382b43;padding:10px 0 17px}
-.avatar{width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f2ddff,#a66db5);color:#28162d;font-size:27px}
-h1{font-size:21px;margin:0}header p{margin:3px 0 0;color:#c5b6ce;font-size:13px}.status{margin-left:auto;color:#a8e4b7;font-size:12px}
-#chat{flex:1;display:flex;flex-direction:column;gap:12px;padding:20px 0}
-.msg{max-width:88%;padding:12px 15px;border-radius:17px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-.bot{align-self:flex-start;background:#211a2e;border:1px solid #3a2d45;border-bottom-left-radius:5px}
-.user{align-self:flex-end;background:#75456f;border-bottom-right-radius:5px}
-form{display:flex;gap:9px;padding:10px 0 6px;background:#100d19}
-input{flex:1;min-width:0;background:#211a2e;border:1px solid #3a2d45;border-radius:14px;padding:14px;color:white;font:inherit}
-button{border:0;border-radius:14px;background:#f08bc5;color:#281528;font-weight:700;padding:0 18px;font:inherit}
-button:disabled{opacity:.6}.hint{text-align:center;color:#aa9db4;font-size:11px;padding:6px}
-</style></head>
-<body><main>
-<header><div class="avatar">S</div><div><h1>Samiya</h1><p>O‘zbekcha shaxsiy AI suhbatdoshing</p></div><div class="status">● Onlayn</div></header>
-<section id="chat" aria-live="polite"><div class="msg bot">Salom! Men Samiyaman 💗 Nima haqida gaplashamiz?</div></section>
-<form id="form"><input id="entry" placeholder="Samiyaga xabar yoz..." autocomplete="off" required><button id="send">Yuborish</button></form>
-<div class="hint">Suhbat server orqali AI xizmatiga yuboriladi. API kaliti brauzerda saqlanmaydi.</div>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090711;color:#f7f2ff;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;justify-content:center;
+}
+.app{width:100%;max-width:650px;min-height:100vh;
+ display:flex;flex-direction:column;
+ background:radial-gradient(ellipse at 50% 0%,#30204c 0%,#100c1d 48%,#090711 100%)}
+header{padding:19px 20px;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid #ffffff12}
+.logo{font-size:21px;font-weight:800;letter-spacing:1px}
+.logo span{color:#c69aff}
+.status{font-size:12px;color:#b8a8c9}
+.status i{display:inline-block;width:7px;height:7px;
+ background:#8bebb5;border-radius:50%;margin-right:6px}
+main{flex:1;padding:25px 18px 15px;display:flex;flex-direction:column}
+.profile{text-align:center;padding:12px 0 22px}
+.avatar{
+ width:118px;height:118px;margin:auto auto 15px;
+ border-radius:50%;border:2px solid #c69aff;
+ background:radial-gradient(circle at 50% 35%,#f5eaff 0%,#a58acb 28%,#49315f 60%,#171020 100%);
+ box-shadow:0 0 35px #a76cff55;
+ display:flex;align-items:center;justify-content:center;
+ font-size:55px;animation:float 4s ease-in-out infinite
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.profile h1{font-size:25px;margin:0 0 7px}
+.profile p{font-size:13px;color:#b9a9ca;margin:0}
+.welcome{text-align:center;color:#d9c9ec;font-size:14px;margin:8px 0 18px}
+.chat{display:flex;flex-direction:column;gap:13px;padding-bottom:18px}
+.msg{max-width:86%;padding:13px 15px;border-radius:17px;
+ font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{align-self:flex-start;background:#21182f;border:1px solid #ffffff12;border-bottom-left-radius:5px}
+.user{align-self:flex-end;background:linear-gradient(135deg,#8050b5,#57358b);
+ border-bottom-right-radius:5px}
+.typing{color:#bca4d6;font-size:13px}
+.suggestions{display:flex;gap:8px;overflow-x:auto;padding:5px 0 14px}
+.suggestions button{white-space:nowrap;border:1px solid #8f6bb355;
+ background:#21172f;color:#dfcafa;border-radius:20px;padding:9px 13px}
+.composer{padding:12px 15px 20px;border-top:1px solid #ffffff14;
+ background:#0d0916}
+.inputrow{display:flex;gap:8px;align-items:center}
+input{min-width:0;flex:1;background:#21182e;border:1px solid #60447b;
+ border-radius:25px;padding:15px;color:white;font-size:14px;outline:none}
+input:focus{border-color:#bd8bfa}
+.action{width:45px;height:45px;border:0;border-radius:50%;
+ background:#9b65d4;color:white;font-size:19px}
+.mic{background:#30213f}
+.note{text-align:center;color:#796b89;font-size:10px;margin-top:10px}
+button{cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="logo">SAMIYA <span>AI</span></div>
+ <div class="status"><i></i> Onlayn</div>
+</header>
+<main>
+ <section class="profile">
+  <div class="avatar" id="avatar">✧</div>
+  <h1>Samiya</h1>
+  <p>Sening samimiy AI hamrohing</p>
+ </section>
+ <div class="welcome">Salom! Seni ko‘rganimdan xursandman 🥰</div>
+ <section class="chat" id="chat">
+  <div class="msg bot">Assalomu alaykum! Men Samiya. Bugun kayfiyating qanday? 💜</div>
+ </section>
+ <div class="suggestions">
+  <button onclick="quick('Salom, Samiya!')">Salom 💜</button>
+  <button onclick="quick('Bugun kayfiyating qanday?')">Kayfiyating qanday?</button>
+  <button onclick="quick('Men bilan suhbatlash')">Suhbatlashamiz</button>
+ </div>
 </main>
+<footer class="composer">
+ <div class="inputrow">
+  <button class="action mic" onclick="voiceInput()" title="Ovozli yozish">🎙</button>
+  <input id="message" placeholder="Samiyaga xabar yoz..." autocomplete="off">
+  <button class="action" onclick="sendMessage()">➤</button>
+ </div>
+ <div class="note">Samiya AI · Mehribonlik bilan yaratilgan</div>
+</footer>
+</div>
 <script>
-const chat=document.querySelector('#chat'),form=document.querySelector('#form'),entry=document.querySelector('#entry'),send=document.querySelector('#send');
+const chat=document.getElementById('chat');
+const input=document.getElementById('message');
 const history=[];
-function add(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;chat.appendChild(el);el.scrollIntoView({behavior:'smooth',block:'end'});}
-form.addEventListener('submit',async e=>{
- e.preventDefault();const text=entry.value.trim();if(!text)return;
- add(text,'user');history.push({role:'user',content:text});entry.value='';send.disabled=true;send.textContent='...';
+let busy=false;
+
+function addMessage(text,type){
+ const el=document.createElement('div');
+ el.className='msg '+type;
+ el.textContent=text;
+ chat.appendChild(el);
+ chat.scrollTop=chat.scrollHeight;
+ return el;
+}
+function quick(text){input.value=text;sendMessage()}
+
+async function sendMessage(){
+ const text=input.value.trim();
+ if(!text||busy)return;
+ input.value='';
+ addMessage(text,'user');
+ history.push({role:'user',content:text});
+ busy=true;
+ const wait=addMessage('Samiya yozmoqda...','bot typing');
  try{
-  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});
-  const data=await r.json();if(!r.ok)throw new Error(data.error||'Server xatosi');
-  const reply=data.reply||'Javob kelmadi.';add(reply,'bot');history.push({role:'assistant',content:reply});
- }catch(err){add('Xatolik: '+err.message,'bot');}
- finally{send.disabled=false;send.textContent='Yuborish';entry.focus();}
+  const response=await fetch('/api/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({messages:history})
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'Server xatosi');
+  const reply=data.reply||data.message||data.content||
+   data.choices?.[0]?.message?.content;
+  if(!reply)throw new Error('Javob topilmadi');
+  wait.remove();
+  addMessage(reply,'bot');
+  history.push({role:'assistant',content:reply});
+ }catch(error){
+  wait.remove();
+  addMessage('Hozir javob bera olmadim. Server yoki API sozlamalarini tekshirish kerak.','bot');
+  console.error(error);
+ }finally{busy=false}
+}
+input.addEventListener('keydown',e=>{
+ if(e.key==='Enter')sendMessage();
 });
-</script></body></html>
+
+function voiceInput(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  alert('Ovozli kiritish bu brauzerda ishlamaydi.');
+  return;
+ }
+ const recognition=new SpeechRecognition();
+ recognition.lang='uz-UZ';
+ recognition.onresult=e=>{
+  input.value=e.results[0][0].transcript;
+  sendMessage();
+ };
+ recognition.start();
+}
+</script>
+</body>
+</html>
